@@ -61,7 +61,7 @@ body {
 #keys .equal:hover {
     background-color: #3e633e;
 }
-    
+
 @media (max-width: 400px) {
     #calculator {
         margin: 40px auto;
