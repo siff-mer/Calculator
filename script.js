@@ -148,3 +148,30 @@ function backspace() {
     display.value = display.value.slice(0, -1);
 
 }
+document.addEventListener("keydown", function(event) {
+
+    if (event.key >= "0" && event.key <= "9") {
+        appendToDisplay(event.key);
+    }
+
+    else if (event.key === ".") {
+        appendToDisplay(".");
+    }
+
+    else if (["+", "-", "*", "/", "^"].includes(event.key)) {
+        chooseOperator(event.key);
+    }
+
+    else if (event.key === "Enter" || event.key === "=") {
+        calculate();
+    }
+
+    else if (event.key === "Backspace") {
+        backspace();
+    }
+
+    else if (event.key === "Escape") {
+        clearDisplay();
+    }
+
+});
