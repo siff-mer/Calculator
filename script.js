@@ -43,14 +43,18 @@ let hasError = false;
 
 function appendToDisplay(value){
     if (hasError) {
-    display.value = "";
-    firstNumber = null;
-    secondNumber = null;
-    operator = null;
-    hasError = false; 
+        display.value = "";
+        firstNumber = null;
+        secondNumber = null;
+        operator = null;
+        hasError = false;
+     
     }
     if (isResultDisplayed){
         display.value ="";
+        firstNumber = null;
+        secondNumber = null;
+        operator = null;
         isResultDisplayed = false;
     }
 
@@ -61,7 +65,11 @@ function appendToDisplay(value){
 
  }
 function chooseOperator(op){
-    if (isResultDisplayed) {
+    if (hasError) {
+        return;
+    }
+
+    if (isResultDisplayed){ 
         firstNumber = Number(display.value);
         isResultDisplayed = false; 
     }
@@ -69,9 +77,15 @@ function chooseOperator(op){
     else if (display.value !== "" && operator !== null ){
         secondNumber = Number(display.value);
 
-        firstNumber = operate(operator, firstNumber,secondNumber);
+        let result = operate(operator, firstNumber, secondNumber);
 
-        display.value = firstNumber;
+        if (result === "Error") {
+            display.value = "Error";
+            hasError = true;
+            return;
+        }
+
+        firstNumber = result;
     }
     else if (display.value !== "") {
          firstNumber =Number(display.value);   
@@ -84,6 +98,10 @@ function chooseOperator(op){
 }
 
 function calculate() {
+    if (hasError) {
+        return;
+    }
+
     if (!(isResultDisplayed && display.value !== "")) {
         if (display.value === "" || operator === null) {
             return;
@@ -105,7 +123,7 @@ function calculate() {
     firstNumber = result;
     isResultDisplayed = true;
 }
-  
+
 function clearDisplay() {
     display.value = "";
 
@@ -113,9 +131,20 @@ function clearDisplay() {
     secondNumber = null;
     operator = null;
     isResultDisplayed= false;
+    hasError = false
   } 
 function backspace() {
+    if (hasError) {
+        return;
+    }
+
+    if (isResultDisplayed) {
+        firstNumber = null;
+        secondNumber = null;
+        operator = null;
+        isResultDisplayed = false;
+    }
+
     display.value = display.value.slice(0, -1);
-    isResultDisplayed = false;
 
 }
