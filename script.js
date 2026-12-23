@@ -12,8 +12,12 @@ function calculateDifference( num1, num2){
 
 function calculateQuotient( num1, num2){
     return num2===0? "Error" : num1 / num2;
-    }
- 
+}
+
+function calculatePower(num1, num2) {
+    return num1 ** num2;
+}
+
 let firstNumber, secondNumber , operator;
 
 function operate(operator, num1, num2) {
@@ -26,34 +30,92 @@ function operate(operator, num1, num2) {
             return calculateProduct(num1, num2);
         case "/":
             return calculateQuotient(num1, num2);
+        case "^":
+            return calculatePower(num1, num2);    
         default:
             return "Invalid operator";
     }    
 } 
+const display = document.getElementById("display");
+let isResultDisplayed = false;
+let hasError = false;
+
 
 function appendToDisplay(value){
-    document.getElementById( "display").value += value;
+    if (hasError) {
+    display.value = "";
+    firstNumber = null;
+    secondNumber = null;
+    operator = null;
+    hasError = false; 
+    }
+    if (isResultDisplayed){
+        display.value ="";
+        isResultDisplayed = false;
+    }
+
+    if(value ==="." && display.value.includes(".")){
+        return;
+    }
+    display.value += value;
 
  }
 function chooseOperator(op){
-    firstNumber = number(document.getElementById("display").value);
+    if (isResultDisplayed) {
+        firstNumber = Number(display.value);
+        isResultDisplayed = false; 
+    }
+    
+    else if (display.value !== "" && operator !== null ){
+        secondNumber = Number(display.value);
+
+        firstNumber = operate(operator, firstNumber,secondNumber);
+
+        display.value = firstNumber;
+    }
+    else if (display.value !== "") {
+         firstNumber =Number(display.value);   
+
+    }
+   
     operator= op;
-    document.getElementById("display").value = "";
+    display.value = "";
 
 }
 
-function calculate(){
-    secondNumber = Number(document.getElementById("display").value);
+function calculate() {
+    if (!(isResultDisplayed && display.value !== "")) {
+        if (display.value === "" || operator === null) {
+            return;
+        }
+
+        secondNumber = Number(display.value);
+    }
 
     let result = operate(operator, firstNumber, secondNumber);
 
-    document.getElementById("display").value = result;
+    if (result === "Error") {
+        display.value = "Error";
+        hasError = true;
+        isResultDisplayed = false;
+        return;
+    }
 
-}   
+    display.value = result;
+    firstNumber = result;
+    isResultDisplayed = true;
+}
+  
 function clearDisplay() {
-    document.getElementById("display").value = "";
+    display.value = "";
 
     firstNumber = null;
     secondNumber = null;
     operator = null;
-} 
+    isResultDisplayed= false;
+  } 
+function backspace() {
+    display.value = display.value.slice(0, -1);
+    isResultDisplayed = false;
+
+}
